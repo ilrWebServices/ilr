@@ -542,3 +542,22 @@ function ilr_post_update_convert_public_impact_to_content_section(&$sandbox) {
   $collection->type = 'content_section';
   $collection->save();
 }
+
+/**
+ * Remove all topics for courses.
+ * TEMP: for testing
+ */
+function ilr_post_update_remove_course_topics(&$sandbox) {
+  $entity_type_manager = \Drupal::service('entity_type.manager');
+  $node_storage = $entity_type_manager->getStorage('node');
+  $node_query = $node_storage->getQuery();
+  $node_query->accessCheck(FALSE);
+  $node_query->condition('type', 'course');
+  $course_nids = $node_query->execute();
+  $courses = $node_storage->loadMultiple($course_nids);
+
+  foreach ($courses as $course) {
+    $course->set('field_topics', []);
+    $course->save();
+  }
+}
