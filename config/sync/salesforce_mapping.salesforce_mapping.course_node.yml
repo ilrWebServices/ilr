@@ -29,26 +29,44 @@ field_mappings:
     direction: sf_drupal
     salesforce_field: Published_Course_Title__c
     id: 0
+    description: ''
   -
     drupal_field_type: properties
     drupal_field_value: status
     direction: sf_drupal
     salesforce_field: Show_on_Web__c
     id: 1
+    description: ''
   -
     drupal_field_type: properties
     drupal_field_value: field_course_number
     direction: sf_drupal
     salesforce_field: Course_Number__c
     id: 2
+    description: ''
   -
     drupal_field_type: properties
     drupal_field_value: field_delivery_method
     direction: sf_drupal
     salesforce_field: Delivery_Method__c
     id: 3
+    description: ''
+  -
+    drupal_field_type: RelatedTermString
+    drupal_field_value: field_topics
+    direction: sf_drupal
+    salesforce_field: Primary_Topic__c
+    id: 4
+    description: 'This is just a placeholder for the salesforce_mop module. See SalesforceEventSubscriber::pullPresaveCourseNode().'
 status: true
 dependencies:
+  config:
+    - field.field.node.course.field_course_number
+    - field.field.node.course.field_delivery_method
+    - field.field.node.course.field_topics
+    - field.storage.node.field_topics
+    - node.type.course
+    - taxonomy.vocabulary.topics
   module:
     - salesforce_pull
 uuid: a9e25ed1-3d16-4ba9-9efe-9633d612a261
