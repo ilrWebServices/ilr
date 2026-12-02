@@ -85,6 +85,8 @@ class RemoteDataHelper {
    * @return array
    *   An array of schema.org objects keyed by publication categories (e.g.
    *   News Articles, Books).
+   *
+   * @deprecated
    */
   protected function getActivityInsightPublications(string $netid, bool $published_only, bool $public_only): array {
     $cid = 'ai_publication_data:' . $netid;
@@ -249,6 +251,8 @@ class RemoteDataHelper {
    *
    * @return \Spatie\SchemaOrg\EducationalOccupationalCredential[]
    *   An array of \Spatie\SchemaOrg\EducationalOccupationalCredential objects.
+   *
+   * @deprecated
    */
   protected function getActivityInsightAwards(string $netid, bool $public_only): array {
     $cid = 'ai_award_data:' . $netid;
@@ -303,6 +307,8 @@ class RemoteDataHelper {
    *
    * @return \Spatie\SchemaOrg\Event[]
    *   An array of \Spatie\SchemaOrg\Event objects.
+   *
+   * @deprecated
    */
   protected function getActivityInsightActivities(string $netid, bool $public_only): array {
     $cid = 'ai_activity_data:' . $netid;

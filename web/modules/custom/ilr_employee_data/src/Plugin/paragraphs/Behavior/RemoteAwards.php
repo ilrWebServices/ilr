@@ -21,6 +21,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   description = @Translation("Configure remote awards and honors settings."),
  *   weight = 1
  * )
+ *
+ * @deprecated
  */
 class RemoteAwards extends ParagraphsBehaviorBase {
 
@@ -54,9 +56,6 @@ class RemoteAwards extends ParagraphsBehaviorBase {
    * {@inheritdoc}
    */
   public function buildBehaviorForm(ParagraphInterface $paragraph, array &$form, FormStateInterface $form_state) {
-    // Temporary while we migrate the remote content.
-    $form['#disabled'] = TRUE;
-
     $form['netid'] = [
       '#type' => 'textfield',
       '#title' => $this->t('NetID'),

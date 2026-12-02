@@ -22,6 +22,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   description = @Translation("Configure remote publications settings."),
  *   weight = 1
  * )
+ *
+ * @deprecated
  */
 class RemotePublications extends ParagraphsBehaviorBase {
 
@@ -58,9 +60,6 @@ class RemotePublications extends ParagraphsBehaviorBase {
     $netid = $paragraph->getBehaviorSetting($this->getPluginId(), 'netid') ?? '';
     $publication_group_options = $paragraph->getBehaviorSetting($this->getPluginId(), 'publication_group_options') ?? [];
     $publications_types_indexed_options = array_combine($publication_group_options, $publication_group_options);
-
-    // Temporary while we migrate the remote content.
-    $form['#disabled'] = TRUE;
 
     $form['netid'] = [
       '#type' => 'textfield',
