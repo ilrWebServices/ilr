@@ -8,14 +8,11 @@ use Drupal\salesforce\Event\SalesforceEvents;
 use Drupal\salesforce_mapping\Event\SalesforceQueryEvent;
 use Drupal\salesforce_mapping\Event\SalesforcePullEvent;
 use Drupal\Core\Datetime\DrupalDateTime;
-use Drupal\ilr_salesforce\CourseToTopicsTrait;
 
 /**
  * Subscriber for SalesForce events.
  */
 class SalesforceEventSubscriber implements EventSubscriberInterface {
-
-  use CourseToTopicsTrait;
 
   /**
    * Drupal\Core\Entity\EntityTypeManager definition.
@@ -54,6 +51,8 @@ class SalesforceEventSubscriber implements EventSubscriberInterface {
       // Add an additional field to the `course_node` mapping, to be used in
       // self::pullPresaveCourseNode().
       $query->fields[] = "Cornell_Department__c";
+      $query->fields[] = "Primary_Topic__c";
+      $query->fields[] = "Secondary_Topic__c";
     }
 
     if ($event->getMapping()->id() === 'class_session') {
@@ -131,60 +130,32 @@ class SalesforceEventSubscriber implements EventSubscriberInterface {
 
     $course_node->set('field_sponsor', $course_sponsor_term->id());
 
-    if ($course_node->field_topics->isEmpty()) {
-      // Assign a topic term from the mapping.
-      $topics_for_course = $this->getTopicsForCourseNumber($course_node->get('field_course_number')->value);
-      $tids_for_course = [];
+    // Assign topic(s).
+    $topics = [];
 
-      foreach ($topics_for_course as $topic) {
-        $course_topic_term = $term_storage->loadByProperties([
-          'name' => $topic,
-          'vid' => 'topics',
-        ]);
-        $course_topic_term = reset($course_topic_term);
+    $primary_topic_ids = $term_storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('vid', 'topics')
+      ->condition('name', $sf->field('Primary_Topic__c'))
+      ->execute();
 
-        // If there is no term for this topic, create a new one.
-        if (empty($course_topic_term)) {
-          $course_topic_term = $term_storage->create([
-            'name' => $topic,
-            'vid' => 'topics',
-          ]);
-          $course_topic_term->save();
-        }
-
-        $tids_for_course[] = $course_topic_term->id();
-      }
-
-      // Check for sponsor Yang-Tan Institute on Employment and Disability (765)
-      if (empty($tids_for_course) && (int) $course_sponsor_term->id() === 765) {
-        $tids_for_course[] = 16;
-      }
-
-      // Add topics by default to LAICONF events.
-      if (isset($sf->field['Course_Number__c']) && strpos($sf->field['Course_Number__c'], 'LAICONF' ) === 0) {
-        $tids_for_course[] = 4; // Conflict Resolution
-        $tids_for_course[] = 5; // Labor Relations
-      }
-
-      $course_node->set('field_topics', $tids_for_course);
-    }
-  }
-
-  /**
-   * Maps courses to their topics based on spreadsheet data.
-   */
-  private function getTopicsForCourseNumber($course_number) {
-    // `courseToTopicsTsv` is set in CourseToTopicsTrait.
-    $mapping_records = preg_split('/$\R?^/m', $this->courseToTopicsTsv);
-
-    foreach ($mapping_records as $mapping_record) {
-      if (preg_match('/^' . $course_number . '\t([^\t]+)\t?([^\t]+)?/', $mapping_record, $matches)) {
-        array_shift($matches);
-        return $matches;
-      }
+    if (!empty($primary_topic_ids)) {
+      $topics[] = reset($primary_topic_ids);
     }
 
-    return [];
+    $secondary_topic_ids = $term_storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('vid', 'topics')
+      ->condition('name', $sf->field('Secondary_Topic__c'))
+      ->execute();
+
+    if (!empty($secondary_topic_ids)) {
+      $topics[] = reset($secondary_topic_ids);
+    }
+
+    if (!empty($topics)) {
+      $course_node->set('field_topics', $topics);
+    }
   }
 
   /**
