@@ -169,3 +169,9 @@ button.ck-media-library {
 .node-form .entity-meta .field--widget-media-library-widget .media-library-item--grid {
   width: 100%;
 }
+
+.dblog-filter-form .details-wrapper {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+}
