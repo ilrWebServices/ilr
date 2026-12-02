@@ -35,6 +35,26 @@ index 65874ad8b1d..406aa577097 100644
      $dblog = $query->execute()->fetchObject();
  
      if (empty($dblog)) {
+diff --git a/core/modules/dblog/src/DbLogFilters.php b/core/modules/dblog/src/DbLogFilters.php
+index 24e710dcdfa..13861fb100b 100644
+--- a/core/modules/dblog/src/DbLogFilters.php
++++ b/core/modules/dblog/src/DbLogFilters.php
+@@ -5,6 +5,7 @@
+ use Drupal\Core\Database\Connection;
+ use Drupal\Core\Logger\RfcLogLevel;
+ use Drupal\Core\StringTranslation\StringTranslationTrait;
++use Symfony\Component\DependencyInjection\Attribute\Autowire;
+ 
+ /**
+  * Filter methods for the dblog module.
+@@ -14,6 +15,7 @@ class DbLogFilters {
+   use StringTranslationTrait;
+ 
+   public function __construct(
++    #[Autowire(service: 'database.dblog')]
+     protected readonly Connection $connection,
+   ) {}
+ 
 diff --git a/core/modules/dblog/src/Hook/DblogHooks.php b/core/modules/dblog/src/Hook/DblogHooks.php
 index 5303fcc090e..06d129c0771 100644
 --- a/core/modules/dblog/src/Hook/DblogHooks.php
