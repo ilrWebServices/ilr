@@ -15,3 +15,10 @@ restore-snapshot snapshot_file:
     #!/usr/bin/env zsh
     source ~/.zshrc
     drush sql:drop -y && mariadb ilr < {{snapshot_file}}
+
+mud module_name:
+    test -z "$(git status --porcelain)"
+    composer upgrade "drupal/{{module_name}}" --with-all-dependencies
+    vendor/bin/drush updb -y
+    vendor/bin/drush cex -y
+    git ci -am "Upgrade {{module_name}} with dependencies"
