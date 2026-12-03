@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.instructor.body
+    - field.field.node.instructor.field_instructor_remote_id
     - field.field.node.instructor.field_job_title
     - field.field.node.instructor.field_last_name
     - field.field.node.instructor.field_representative_image
@@ -42,6 +43,8 @@ content:
     region: content
 hidden:
   body: true
+  field_instructor_remote_id: true
   field_last_name: true
+  footnotes_group: true
   langcode: true
   search_api_excerpt: true

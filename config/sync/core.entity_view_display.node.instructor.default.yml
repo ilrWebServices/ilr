@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.instructor.body
+    - field.field.node.instructor.field_instructor_remote_id
     - field.field.node.instructor.field_job_title
     - field.field.node.instructor.field_last_name
     - field.field.node.instructor.field_representative_image
@@ -30,6 +31,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 101
     region: content
@@ -39,6 +41,8 @@ content:
     settings:
       image_link: ''
       image_style: medium_preserve_aspect
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
     weight: 100
     region: content
@@ -48,6 +52,8 @@ content:
     weight: 103
     region: content
 hidden:
+  field_instructor_remote_id: true
   field_last_name: true
+  footnotes_group: true
   langcode: true
   search_api_excerpt: true

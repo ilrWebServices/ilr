@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.instructor.body
+    - field.field.node.instructor.field_instructor_remote_id
     - field.field.node.instructor.field_job_title
     - field.field.node.instructor.field_last_name
     - field.field.node.instructor.field_representative_image
@@ -32,6 +33,14 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_instructor_remote_id:
+    type: string_textfield
+    weight: 131
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_job_title:
     type: string_textfield
@@ -75,6 +84,11 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox

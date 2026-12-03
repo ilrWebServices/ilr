@@ -47,9 +47,17 @@ field_mappings:
     salesforce_field: LastName
     id: 2
     description: ''
+  -
+    drupal_field_type: properties
+    drupal_field_value: field_instructor_remote_id
+    direction: sf_drupal
+    salesforce_field: CU_Netid__c
+    id: 3
+    description: ''
 status: true
 dependencies:
   config:
+    - field.field.node.instructor.field_instructor_remote_id
     - field.field.node.instructor.field_job_title
     - field.field.node.instructor.field_last_name
     - node.type.instructor
