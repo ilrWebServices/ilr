@@ -93,7 +93,7 @@ class ProgramsInstructed extends ExtraFieldDisplayBase implements ContainerFacto
         continue;
       }
 
-      if ($class->field_date_start->date < $now) {
+      if ($class->field_date_start->isEmpty() || $class->field_date_start->date < $now) {
         continue;
       }
 
