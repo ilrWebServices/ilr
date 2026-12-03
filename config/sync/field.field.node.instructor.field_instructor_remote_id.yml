@@ -1,0 +1,19 @@
+uuid: 460428a4-71ea-4ce2-b934-5a2849aa36a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_instructor_remote_id
+    - node.type.instructor
+id: node.instructor.field_instructor_remote_id
+field_name: field_instructor_remote_id
+entity_type: node
+bundle: instructor
+label: 'Instructor Remote ID'
+description: 'The ID of this instructor in the remote system. E.g. NetID in the case of ILR employees.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

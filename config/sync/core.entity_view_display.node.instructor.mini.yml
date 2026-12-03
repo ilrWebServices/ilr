@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.mini
     - field.field.node.instructor.body
+    - field.field.node.instructor.field_instructor_remote_id
     - field.field.node.instructor.field_job_title
     - field.field.node.instructor.field_last_name
     - field.field.node.instructor.field_representative_image
@@ -23,9 +24,11 @@ mode: mini
 content: {  }
 hidden:
   body: true
+  field_instructor_remote_id: true
   field_job_title: true
   field_last_name: true
   field_representative_image: true
+  footnotes_group: true
   langcode: true
   links: true
   search_api_excerpt: true
