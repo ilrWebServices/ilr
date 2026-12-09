@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dbd12934d17a4c5daf530fe902eea03e",
+    "content-hash": "42c72d6fedd3bc70d71688c987bba42a",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5080,29 +5080,29 @@
         },
         {
             "name": "drupal/persistent_visitor_parameters",
-            "version": "2.0.0-alpha8",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/persistent_visitor_parameters.git",
-                "reference": "2.0.0-alpha8"
+                "reference": "2.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/persistent_visitor_parameters-2.0.0-alpha8.zip",
-                "reference": "2.0.0-alpha8",
-                "shasum": "dccfe0dc7db66c0feeea70dba158cc97e74b29ca"
+                "url": "https://ftp.drupal.org/files/projects/persistent_visitor_parameters-2.0.0.zip",
+                "reference": "2.0.0",
+                "shasum": "ea4668dea5ec3ed619936591d8957f44b55f3e58"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11"
+                "drupal/core": "^10.3 || ^11 || ^12"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.0-alpha8",
-                    "datestamp": "1735465570",
+                    "version": "2.0.0",
+                    "datestamp": "1796835732",
                     "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Alpha releases are not covered by Drupal security advisories."
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
                     }
                 }
             },
@@ -5130,9 +5130,14 @@
             ],
             "description": "Checks GET and HTTP Request parameters from anonymous visitors, and saves those in a cookie for further processing",
             "homepage": "https://www.drupal.org/project/persistent_visitor_parameters",
+            "keywords": [
+                "Actively maintained",
+                "Integrations"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/persistent_visitor_parameters"
-            }
+            },
+            "published-time": "2026-12-08T13:59:24+00:00"
         },
         {
             "name": "drupal/prepopulate",
