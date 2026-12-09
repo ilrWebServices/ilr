@@ -89,7 +89,7 @@ span.strong {
   -webkit-column-break-before: always;
 }
 
-.cu-component--rich-text blockquote,
+.cu-component--rich-text blockquote:not(.aside),
 .cu-component--rich-text p.shout {
   font-size: var(--cu-ms3);
   font-weight: 600;
