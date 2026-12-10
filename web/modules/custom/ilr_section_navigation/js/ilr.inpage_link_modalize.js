@@ -25,7 +25,6 @@
         modal_target.showPopover();
         modal_target.addEventListener("toggle", (event) => {
           if (event.newState === "closed") {
-            console.log("Popover has been removed");
             modal_target.removeAttribute('popover');
           }
         })

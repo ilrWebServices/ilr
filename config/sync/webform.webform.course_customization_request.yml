@@ -23,12 +23,20 @@ categories:
 elements: |-
   intro:
     '#type': webform_markup
-    '#markup': '<p>Schedule this program for your organization.</p>'
+    '#markup': '<h3 class="cu-heading">Bring this course to your team</h3><p>Explore a private training program for your organization.</p><p><a href="#course-customization">Request group training →</a></p>'
   info_container:
     '#type': container
     '#attributes':
+      id: course-customization
       class:
         - info-fields
+      data-modalize: 1
+    '#attached':
+      library:
+        - ilr_section_navigation/inpage_link_modalize
+    form_header:
+      '#type': webform_markup
+      '#markup': '<h3 class="cu-heading">Request group training</h3>'
     name:
       '#type': textfield
       '#title': 'Your Name'
@@ -55,6 +63,10 @@ elements: |-
       '#type': textarea
       '#title': 'Brief description, including estimated number of participants'
       '#required': true
+    actions:
+      '#type': webform_actions
+      '#title': 'Submit button(s)'
+      '#submit__label': Submit
   course:
     '#type': entity_autocomplete
     '#title': Course
@@ -69,10 +81,6 @@ elements: |-
     '#selection_settings':
       target_bundles:
         course: course
-  actions:
-    '#type': webform_actions
-    '#title': 'Submit button(s)'
-    '#submit__label': Request
   utm_values:
     '#type': utm_values
   ga_client_id:

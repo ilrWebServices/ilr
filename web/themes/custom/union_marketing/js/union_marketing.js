@@ -27,67 +27,6 @@
     }
   };
 
-  Drupal.behaviors.union_marketing_course_notification_form = {
-    attach: function (context, settings) {
-      const course_notification_forms = context.querySelectorAll('.webform-submission-course-notification-form, .webform-submission-course-customization-request-form');
-
-      for (const course_notification_form of course_notification_forms) {
-        let inputs = course_notification_form.querySelector('.info-fields');
-
-        // Hide most of the form inputs by default.
-        inputs.style.display = 'none';
-
-        course_notification_form.addEventListener('click', function (event) {
-          if (event.target.matches('.webform-button--submit' === false)) {
-            return;
-          }
-
-          // `currentTarget` is the form, where this event handler is attached.
-          let inputs = event.currentTarget.querySelector('.info-fields');
-
-          // If the inputs are hidden, show them and don't submit the form. From
-          // now on, when the submit button is clicked the form will be actually
-          // submitted.
-          if (inputs.style.display === 'none') {
-            inputs.style.display = 'block';
-            event.preventDefault();
-          }
-        });
-      }
-
-      const in_page_signup_jump = context.querySelector('.in-page-signup-jump');
-
-      if (in_page_signup_jump) {
-        in_page_signup_jump.classList.add('js')
-
-        in_page_signup_jump.addEventListener('click', function () {
-          const course_notification_form = context.querySelector('.webform-submission-course-notification-form').closest('.block-webform');
-
-          if (course_notification_form) {
-            course_notification_form.querySelector('.info-fields').style.display = 'block';
-            course_notification_form.classList.add('js-modal');
-          }
-        });
-
-        // If there are any `.js-modal`s on the page, disable them if the click
-        // was outside of one.
-        document.addEventListener('click', function (event) {
-          if (event.target.matches('.in-page-signup-jump') || event.target.closest('.js-modal')) {
-            return;
-          }
-
-          document.querySelector('.js-modal').classList.remove('js-modal');
-        });
-
-        document.onkeydown = function (event) {
-          if ('key' in event && event.key.substring(0, 3) === 'Esc') {
-            document.querySelector('.js-modal').classList.remove('js-modal');
-          }
-        };
-      }
-    }
-  };
-
   Drupal.behaviors.union_marketing_generic_event_registration_form = {
     attach: function (context, settings) {
 

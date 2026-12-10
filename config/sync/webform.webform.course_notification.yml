@@ -22,12 +22,20 @@ categories:
 elements: |-
   intro:
     '#type': webform_markup
-    '#markup': '<p>Sign up for notification of new workshop dates.</p>'
+    '#markup': '<p><a class="cu-button" href="#course-notification">Notify me of new dates</a></p>'
   info_container:
     '#type': container
     '#attributes':
       class:
         - info-fields
+      id: course-notification
+      data-modalize: 1
+    '#attached':
+      library:
+        - ilr_section_navigation/inpage_link_modalize
+    form_header:
+      '#type': webform_markup
+      '#markup': '<h3 class="cu-heading">Get an email when new sessions are announced</h3><p>Course-specific alerts only. You can unsubscribe at any time.</p>'
     name:
       '#type': textfield
       '#title': 'Your Name'
@@ -46,6 +54,10 @@ elements: |-
       '#type': textfield
       '#title': 'Zip Code'
       '#required': true
+    actions:
+      '#type': webform_actions
+      '#title': 'Submit button(s)'
+      '#submit__label': Submit
   course:
     '#type': entity_autocomplete
     '#title': Course
@@ -60,10 +72,6 @@ elements: |-
     '#selection_settings':
       target_bundles:
         course: course
-  actions:
-    '#type': webform_actions
-    '#title': 'Submit button(s)'
-    '#submit__label': 'Sign Up'
   utm_values:
     '#type': utm_values
 css: ''
