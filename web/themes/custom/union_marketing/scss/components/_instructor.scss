@@ -57,12 +57,6 @@
     display: none;
   }
 
-  .cu-grid--person {
-    @include breakpoint(md) {
-      padding: 0 var(--cu-ps1);
-    }
-  }
-
   .cu-composite-heading__eyebrow-heading {
     display: flex;
     flex-wrap: wrap;

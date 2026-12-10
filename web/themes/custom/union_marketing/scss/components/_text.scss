@@ -89,6 +89,7 @@ span.strong {
   -webkit-column-break-before: always;
 }
 
+.field--body blockquote:not(.aside),
 .cu-component--rich-text blockquote:not(.aside),
 .cu-component--rich-text p.shout {
   font-size: var(--cu-ms3);
@@ -223,17 +224,4 @@ span.strong {
 .banner__content p,
 .cu-card__content p {
   max-width: var(--cu-character-max-width);
-}
-
-.block-field-block--node--course--field-target-audience,
-.block-field-block--node--course--field-key-outcomes,
-.block-field-block--node--course--body,
-.block-field-block--taxonomy-term--topics--field-body {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: var(--cu-character-max-width);
-
-  .banner__content & {
-    margin-left: 0;
-  }
 }
