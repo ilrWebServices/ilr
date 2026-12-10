@@ -1,0 +1,97 @@
+.node--course header.cu-header {
+  border-bottom: unset;
+}
+
+.article--course {
+  --main-column-text-max-width: calc(6*116px - 32px);
+  --cu-font-size: var(--cu-ms-2);
+  --cu-font-size: 16px;
+  --cu-font-weight: 400;
+
+  .layout--twocol-section {
+    @include breakpoint(md) {
+      display: grid;
+      grid-template-columns: auto calc(5*116px - 32px);
+      gap: 32px;
+    }
+  }
+
+  .layout__region--first, .layout__region--second {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cu-vr1) var(--cu-grid-column-gap);
+  }
+
+  .block-system-breadcrumb-block:has(+ .block-field-block--node--course--title) {
+    margin-bottom: var(--cu-vr1);
+  }
+
+  .block-system-breadcrumb-block {
+    margin-bottom: var(--cu-vr1);
+  }
+
+  .block-field-block--node--course--title .cu-heading {
+    --cu-font-size: var(--cu-ms4);
+    --cu-font-weight: 700;
+    --cu-line-height: .9;
+    max-width: var(--main-column-text-max-width);
+    margin-bottom: 0;
+
+    @include breakpoint(md) {
+      --cu-font-size: var(--cu-ms8);
+    }
+  }
+
+  .block-field-block--node--course--body {
+    // margin-bottom: var(--cu-vr1);
+
+    @include breakpoint(md) {
+      // margin-bottom: var(--cu-vr2);
+    }
+  }
+
+  .block-field-block--node--course--body,
+  .field-type--text-long {
+    max-width: var(--main-column-text-max-width);
+  }
+
+  h2.cu-heading {
+    --cu-font-size: var(--cu-ms3);
+    --cu-font-weight: 700;
+    margin-bottom: var(--cu-vr-1);
+  }
+
+
+  .layout__region--first .block-webform-block:has([data-modalize]) {
+    margin-left: var(--cu-ps1);
+  }
+
+  #course-customization,
+  #course-notification {
+    display: none;
+  }
+
+  #course-customization[popover],
+  #course-notification[popover] {
+    display: block;
+    padding: var(--cu-vr0) var(--cu-ps1);
+  }
+
+  .webform-submission-form a {
+    font-size: var(--cu-ms-1);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .webform-submission-form #edit-intro .cu-heading {
+    --cu-font-size: var(--cu-ms1);
+  }
+
+  .block-field-block--node--course--field-key-outcomes,
+  .block-field-block--node--course--field-target-audience,
+  .block-extra-field-block--node--course--extra-field-course-instructors {
+    border-top: 1px solid var(--cu-color-gray);
+    padding-top: var(--cu-vr2);
+    // margin-top: var(--cu-vr0);
+  }
+}
