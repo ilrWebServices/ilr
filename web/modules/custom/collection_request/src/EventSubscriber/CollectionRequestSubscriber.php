@@ -8,6 +8,7 @@ use Drupal\collection\CollectionContentManager;
 use Drupal\collection\Event\CollectionEvents;
 use Drupal\collection\Event\CollectionItemCreateEvent;
 use Drupal\collection\Entity\CollectionItemInterface;
+use Drupal\Component\Datetime\DateTimePlus;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Mail\MailManagerInterface;
@@ -126,6 +127,13 @@ class CollectionRequestSubscriber implements EventSubscriberInterface {
     // assume that the 'requester' is simply creating a non-canonical collection
     // item if they are also an owner of the target collection.
     if (in_array($this->currentUser->id(), $event->collectionItem->collection->entity->getOwnerIds())) {
+      $event->collectionItem->status = 1;
+      $event->collectionItem->removeAttribute('collection-request-uid');
+      $event->collectionItem->setAttribute('collection-request-approved-date', (new DateTimePlus('now'))->format('c'));
+
+      if ($event->collectionItem->save()) {
+        $this->messenger->addMessage($this->t('As an owner of this collection, your cross post request has been automatically approved.'));
+      }
       return;
     }
 
