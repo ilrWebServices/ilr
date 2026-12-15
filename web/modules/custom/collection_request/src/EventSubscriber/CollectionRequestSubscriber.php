@@ -14,6 +14,7 @@ use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Url;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -169,6 +170,11 @@ class CollectionRequestSubscriber implements EventSubscriberInterface {
         ]),
         $this->t('Please approve or deny the request at @url', [
           '@url' => $collection_item->toUrl('edit-form', ['absolute' => TRUE])->toString(),
+        ]),
+        $this->t('Note: log in is required to access the form. You can log in at @login_url', [
+          '@login_url' => Url::fromRoute('user.login', [], [
+            'absolute' => TRUE,
+          ])->toString(),
         ]),
       ],
     ];
