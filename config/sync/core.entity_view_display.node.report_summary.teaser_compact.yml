@@ -1,0 +1,91 @@
+uuid: cb925577-1f3f-4bb7-82e0-32181e4e9713
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser_compact
+    - field.field.node.report_summary.field_address
+    - field.field.node.report_summary.field_authors
+    - field.field.node.report_summary.field_document
+    - field.field.node.report_summary.field_emphasized_title_text
+    - field.field.node.report_summary.field_published_date
+    - field.field.node.report_summary.field_representative_image
+    - field.field.node.report_summary.field_sections
+    - field.field.node.report_summary.field_summary
+    - field.field.node.report_summary.field_topics
+    - field.field.node.report_summary.layout_builder__layout
+    - node.type.report_summary
+  module:
+    - datetime
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.report_summary.teaser_compact
+targetEntityType: node
+bundle: report_summary
+mode: teaser_compact
+content:
+  field_authors:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  field_emphasized_title_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_published_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: ilr_date
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  field_representative_image:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 100
+    region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_topics:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 102
+    region: content
+hidden:
+  blog_collection: true
+  blog_tags: true
+  extra_field_ilr_section_navigation: true
+  field_address: true
+  field_document: true
+  field_sections: true
+  footnotes_group: true
+  langcode: true
+  layout_builder__layout: true
+  links: true
+  search_api_excerpt: true

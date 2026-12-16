@@ -74,6 +74,7 @@
   {{ title_suffix }}
   {% if node.bundle == 'media_mention' %}{{ content.media_outlet_name }}{% endif %}
   {{ content.body }}
+  {{ content.field_summary }}
 {% endset %}
 
 {% include '@union/_card.twig' with {

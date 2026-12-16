@@ -6,28 +6,25 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.report_summary.field_address
     - field.field.node.report_summary.field_authors
+    - field.field.node.report_summary.field_document
     - field.field.node.report_summary.field_emphasized_title_text
     - field.field.node.report_summary.field_published_date
-    - field.field.node.report_summary.field_document
-    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.field_representative_image
     - field.field.node.report_summary.field_sections
+    - field.field.node.report_summary.field_summary
+    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.layout_builder__layout
     - image.style.medium_3_2
     - node.type.report_summary
   module:
     - datetime
     - media
+    - user
 id: node.report_summary.teaser
 targetEntityType: node
 bundle: report_summary
 mode: teaser
 content:
-  extra_field_ilr_section_navigation:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 0
-    region: content
   field_published_date:
     type: datetime_default
     label: hidden
@@ -48,15 +45,25 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
   field_topics:
     type: entity_reference_label
     label: hidden
     settings:
       link: false
     third_party_settings: {  }
-    weight: 3
+    weight: 0
     region: content
 hidden:
+  blog_collection: true
+  blog_tags: true
+  extra_field_ilr_section_navigation: true
   field_address: true
   field_authors: true
   field_document: true

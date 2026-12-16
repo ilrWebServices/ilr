@@ -163,3 +163,13 @@
     display: none;
   }
 }
+
+.article--report-summary.node--view-mode-full.article--postalicious,
+.article--report-summary.node--view-mode-default.article--postalicious {
+  border-top: unset;
+  --post-max-width-text: 100%;
+}
+
+.cu-component--simple-collection-listing .field--field-topics {
+  display: none;
+}

@@ -1,0 +1,11 @@
+uuid: 90c519c6-db59-4b98-82e6-d29908778955
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.report_summary
+id: node.report_summary
+target_entity_type_id: node
+target_bundle: report_summary
+default_langcode: site_default
+language_alterable: false

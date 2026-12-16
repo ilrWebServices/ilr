@@ -1,0 +1,19 @@
+uuid: d66d70a0-d392-4f9d-ad38-7307c021aa61
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.report_summary
+id: node.report_summary.field_summary
+field_name: field_summary
+entity_type: node
+bundle: report_summary
+label: Summary
+description: 'Summaries are used in smaller components, such as cards. It will also be used when sharing this page via social media.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
