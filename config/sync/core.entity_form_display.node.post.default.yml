@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.post.field_authors
     - field.field.node.post.field_components
     - field.field.node.post.field_featured_media
+    - field.field.node.post.field_metatags
     - field.field.node.post.field_published_date
     - field.field.node.post.field_related_posts
     - field.field.node.post.field_representative_image
@@ -88,6 +89,14 @@ content:
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_metatags:
+    type: metatag_simple
+    weight: 22
+    region: content
+    settings:
+      sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_published_date:
     type: datetime_default
