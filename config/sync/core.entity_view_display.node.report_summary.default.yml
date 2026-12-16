@@ -5,12 +5,13 @@ dependencies:
   config:
     - field.field.node.report_summary.field_address
     - field.field.node.report_summary.field_authors
+    - field.field.node.report_summary.field_document
     - field.field.node.report_summary.field_emphasized_title_text
     - field.field.node.report_summary.field_published_date
-    - field.field.node.report_summary.field_document
-    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.field_representative_image
     - field.field.node.report_summary.field_sections
+    - field.field.node.report_summary.field_summary
+    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.layout_builder__layout
     - node.type.report_summary
   module:
@@ -210,6 +211,16 @@ targetEntityType: node
 bundle: report_summary
 mode: default
 content:
+  blog_collection:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -1
+    region: banner
+  blog_tags:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: banner
   extra_field_ilr_section_navigation:
     settings: {  }
     third_party_settings: {  }
@@ -272,6 +283,13 @@ content:
     third_party_settings: {  }
     weight: 107
     region: content
+  field_summary:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 108
+    region: banner
   field_topics:
     type: entity_reference_label
     label: above

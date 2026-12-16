@@ -5,6 +5,7 @@ dependencies: {  }
 id: blog
 label: Blog
 allowed_bundles:
+  - node.report_summary
   - node.media_mention
   - node.post
   - node.post_document

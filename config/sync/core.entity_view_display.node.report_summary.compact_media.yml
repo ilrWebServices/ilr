@@ -6,23 +6,35 @@ dependencies:
     - core.entity_view_mode.node.compact_media
     - field.field.node.report_summary.field_address
     - field.field.node.report_summary.field_authors
+    - field.field.node.report_summary.field_document
     - field.field.node.report_summary.field_emphasized_title_text
     - field.field.node.report_summary.field_published_date
-    - field.field.node.report_summary.field_document
-    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.field_representative_image
     - field.field.node.report_summary.field_sections
+    - field.field.node.report_summary.field_summary
+    - field.field.node.report_summary.field_topics
     - field.field.node.report_summary.layout_builder__layout
     - image.style.medium_3_2
     - node.type.report_summary
   module:
     - datetime
     - media
+    - user
 id: node.report_summary.compact_media
 targetEntityType: node
 bundle: report_summary
 mode: compact_media
 content:
+  blog_collection:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  blog_tags:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
   extra_field_ilr_section_navigation:
     settings: {  }
     third_party_settings: {  }
@@ -56,6 +68,7 @@ hidden:
   field_report_pdf: true
   field_report_topics: true
   field_sections: true
+  field_summary: true
   field_topics: true
   langcode: true
   layout_builder__layout: true

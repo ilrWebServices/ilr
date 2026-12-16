@@ -6,6 +6,7 @@
 #}
 {% set rendered_content %}
   {{ title_suffix }}
+  {{ content.field_summary }}
   {{ content.field_topics }}
 {% endset %}
 
@@ -19,12 +20,14 @@
   card_link_url: url,
   card_link_alt: label,
   heading: label,
+  eyebrow_heading: content.field_published_date,
   heading_element: 'h3',
   link_attributes: url_attributes,
   attributes: attributes.addClass([
     'node--' ~ node.bundle|clean_class,
     not node.isPublished() ? 'node--unpublished',
     view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'node--postalicious',
     'cu-card--teaser',
     'cu-colorscheme--light'
   ])

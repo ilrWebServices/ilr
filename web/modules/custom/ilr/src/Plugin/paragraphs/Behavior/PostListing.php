@@ -394,6 +394,7 @@ class PostListing extends ParagraphsBehaviorBase {
       $has_summary_group = $query->orConditionGroup();
       $has_summary_group->condition('item.entity:node.body', '', '<>');
       $has_summary_group->condition('item.entity:node.body.summary', '', '<>');
+      $has_summary_group->condition('item.entity:node.field_summary', '', '<>');
       $query->condition($has_summary_group);
     }
 
