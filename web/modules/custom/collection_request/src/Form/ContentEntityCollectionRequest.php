@@ -135,13 +135,15 @@ class ContentEntityCollectionRequest extends FormBase {
       '#js_select' => FALSE,
     ];
 
-    $form['note'] = [
+    $form['collection_request_note'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Note to owner'),
       '#maxlength' => 255,
       '#default_value' => '',
       '#placeholder' => $this->t('Optionally add a reason or suggest a category'),
     ];
+
+    // TODO: Allow other modules to alter this form to add their own fields that map to attributes
 
     $form['request'] = [
       '#type' => 'submit',
@@ -190,6 +192,8 @@ class ContentEntityCollectionRequest extends FormBase {
       'canonical' => FALSE,
       'attributes' => $attributes,
     ]);
+
+    // TODO Add new hook to alter the collection_item as needed. Include form data as context.
 
     if ($collection_item->save()) {
       $form_state->set('collection_item', $collection_item);
