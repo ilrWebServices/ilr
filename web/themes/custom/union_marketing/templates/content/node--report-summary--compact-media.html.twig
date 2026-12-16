@@ -19,7 +19,7 @@
 {% endset %}
 
 {% include '@union/_card.twig' with {
-  heading: title_with_emphasis,
+  heading: title_with_emphasis ?: label,
   heading_element: 'h3',
   card_content: rendered_content,
   card_media: content.field_representative_image,
