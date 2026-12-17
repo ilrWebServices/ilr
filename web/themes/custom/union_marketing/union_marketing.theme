@@ -811,11 +811,14 @@ function union_marketing_preprocess_breadcrumb(&$variables) {
   $route_match = \Drupal::routeMatch();
   $remove_last_crumb = FALSE;
 
-  // Remove the last item for nodes that extend posts or are projects.
+  // Remove the last item for nodes that extend posts, are projects, or are courses.
   if ($node = $route_match->getParameter('node')) {
     if ($node instanceof NodeInterface) {
       $bundle = $node->type->entity;
-      $remove_last_crumb = $bundle->getThirdPartySetting('extended_post', 'extends_posts') || $bundle->getThirdPartySetting('collection_projects', 'is_project');
+      $remove_last_crumb =
+        $bundle->getThirdPartySetting('extended_post', 'extends_posts')
+        || $bundle->getThirdPartySetting('collection_projects', 'is_project')
+        || $bundle->id() === 'course';
     }
   }
 

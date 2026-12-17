@@ -22,14 +22,6 @@
     gap: var(--cu-vr1) var(--cu-grid-column-gap);
   }
 
-  .block-system-breadcrumb-block:has(+ .block-field-block--node--course--title) {
-    margin-bottom: var(--cu-vr1);
-  }
-
-  .block-system-breadcrumb-block {
-    margin-bottom: var(--cu-vr1);
-  }
-
   .block-field-block--node--course--title .cu-heading {
     --cu-font-size: var(--cu-ms4);
     --cu-font-weight: 700;
