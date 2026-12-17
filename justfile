@@ -1,5 +1,8 @@
 branch := `git branch --show-current`
 
+default:
+    @just --list
+
 sync-prod:
     #!/usr/bin/env zsh
     source ~/.zshrc
