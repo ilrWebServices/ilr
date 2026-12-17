@@ -12,6 +12,8 @@ use Drupal\easy_breadcrumb\EasyBreadcrumbConstants;
 use Drupal\ilr\Entity\EventNodeBase;
 use Drupal\Core\Url;
 use Drupal\image\Entity\ImageStyle;
+use Drupal\webform\Entity\Webform;
+use Drupal\webform\WebformInterface;
 
 /**
  * @file Theme file for the union_marketing.theme.
@@ -365,8 +367,58 @@ function union_marketing_theme_suggestions_field_alter(array &$suggestions, arra
  *  Implements hook_theme_suggestions_HOOK_alter().
  */
 function union_marketing_theme_suggestions_webform_alter(array &$suggestions, array $variables) {
-  if ($behavior = $variables['element']['elements']['behavior']['#default_value'] ?? FALSE) {
-    $suggestions[] = 'webform__behavior__' . $behavior;
+  $element = $variables['element'] ?? [];
+  $webform = $element['#webform'] ?? $element['#webform_id'] ?? NULL;
+
+  if (is_string($webform) && $webform !== '') {
+    $webform = Webform::load($webform);
+  }
+
+  if (!$webform instanceof WebformInterface) {
+    return;
+  }
+
+  $behavior_variants = $webform->getVariants('behavior');
+
+  if ($behavior_variants->count() === 0) {
+    return;
+  }
+
+  foreach ($behavior_variants as $behavior_variant) {
+    if ($behavior_type = $behavior_variant->getSetting('behavior_type')) {
+      $suggestions[] = 'webform__behavior__' . $behavior_type;
+    }
+  }
+}
+
+/**
+ * Undocumented function
+ *
+ */
+function union_marketing_preprocess_webform(array &$variables): void {
+  $element = $variables['element'] ?? [];
+  $webform = $element['#webform'] ?? $element['#webform_id'] ?? NULL;
+
+  if (is_string($webform) && $webform !== '') {
+    $webform = Webform::load($webform);
+  }
+
+  if (!$webform instanceof WebformInterface) {
+    return;
+  }
+
+  $behavior_variants = $webform->getVariants('behavior');
+
+  if ($behavior_variants->count() === 0) {
+    return;
+  }
+
+  foreach ($behavior_variants as $behavior_variant) {
+    if ($behavior_type = $behavior_variant->getSetting('behavior_type')) {
+      if ($behavior_type === 'element_reveal') {
+        $variables['reveal_button_label'] = $behavior_variant->getSetting('reveal_button_label');
+      }
+    }
   }
 }
 

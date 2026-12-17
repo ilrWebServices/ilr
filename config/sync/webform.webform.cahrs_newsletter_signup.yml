@@ -20,8 +20,7 @@ elements: |-
   behavior:
     '#type': webform_variant
     '#title': behavior
-    '#default_value': element_reveal
-    '#variant': override
+    '#variant': behavior
     '#display_on': view
   content_container:
     '#type': container
@@ -359,7 +358,7 @@ handlers:
         'Site Inquiry Form': Lead_Source__c
 variants:
   element_reveal:
-    id: override
+    id: behavior
     variant_id: element_reveal
     element_key: behavior
     label: 'Element reveal'
@@ -367,8 +366,5 @@ variants:
     status: true
     weight: 0
     settings:
-      debug: false
-      properties: {  }
-      settings: {  }
-      elements: ''
-      handlers: {  }
+      behavior_type: element_reveal
+      reveal_button_label: 'Sign me up!'
