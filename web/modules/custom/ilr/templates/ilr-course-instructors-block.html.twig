@@ -18,7 +18,7 @@
 {% set content %}
 {% include '@union/_grid.twig' with {
   grid_content: instructors,
-  attributes: { class: 'cu-grid--3col cu-grid--person' },
+  attributes: { class: 'cu-grid--2col cu-grid--person' },
 } only %}
 {% endset %}
 <div{{ attributes.setAttribute('id', 'instructors').addClass(classes) }}>

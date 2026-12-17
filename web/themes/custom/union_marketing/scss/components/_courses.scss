@@ -93,4 +93,9 @@
     padding-top: var(--cu-vr2);
     // margin-top: var(--cu-vr0);
   }
+
+  .cu-person__image,
+  .cu-person__image .cu-image {
+    aspect-ratio: 1.54;
+  }
 }
