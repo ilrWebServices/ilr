@@ -57,8 +57,6 @@
       margin-bottom: var(--cu-vr1);
     }
   }
-
-
 }
 
 .webform--dark {
@@ -171,4 +169,69 @@
 
 .webform-type-processed-text {
   padding: 0;
+}
+
+.webform-submission-professional-education-interests-form {
+  background: #F5F2F0;
+  padding: var(--cu-vr0) var(--cu-ps0);
+
+  @include breakpoint(sm) {
+    padding: var(--cu-vr1) var(--cu-ps1);
+  }
+
+  .webform-options-display-two-columns {
+    max-width: unset;
+  }
+
+  .webform-type-checkboxes {
+    margin: 0 0 var(--cu-vr0) 0;
+    padding-bottom: var(--cu-vr-1);
+    border-bottom: 1px solid var(--cu-color-gray);
+    border-radius: 0;
+
+    .cu-fieldset__wrapper,
+    .webform-element-description,
+    .cu-legend {
+      margin: unset;
+      padding: unset;
+    }
+
+    .cu-legend {
+      --cu-font-weight: 700;
+      font-size: var(--cu-ms1);
+    }
+
+    .webform-element-description {
+      font-size: var(--cu-ms-2);
+      margin-bottom: var(--cu-vr0);
+    }
+
+    .webform-type-checkbox {
+      margin-bottom: var(--cu-vr-2);
+    }
+  }
+
+  @include breakpoint(md) {
+    .fields,
+    .footer {
+      display: flex;
+      gap: var(--cu-ps0);
+      justify-content: space-between;
+    }
+  }
+
+  .disclaimer,
+  .disclaimer a {
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--cu-color-text-disabled, #888888);
+  }
+
+  .cu-input--tel {
+    width: unset;
+  }
+
+  details:not([open]) + .footer .disclaimer {
+    display: none;
+  }
 }

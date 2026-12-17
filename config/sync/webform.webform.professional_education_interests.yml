@@ -21,47 +21,76 @@ elements: |-
     '#type': container
     '#markup': |-
       <h2 class="cu-heading">
-        Join Our Email List
+        Stay connected with Cornell ILR
       </h2>
-      <p>Receive updates to follow your interests.</p>
-    first_name:
-      '#type': textfield
-      '#title': 'First name'
-      '#required': true
-    last_name:
-      '#type': textfield
-      '#title': 'Last name'
-      '#required': true
-    email:
-      '#type': email
-      '#title': Email
-      '#required': true
-      '#default_value': '[current-user:mail]'
-    phone:
-      '#type': tel
-      '#title': Phone
-      '#required': true
-    texting_opt_in:
-      '#type': checkbox
-      '#title': 'I’d like to receive texts.'
-  element_container:
-    '#type': container
-    areas_of_interest:
-      '#type': checkboxes
-      '#title': 'Areas of Interest'
-      '#options': topics
-      '#required': true
-      '#required_error': 'Please choose at least one area of interest.'
-    actions:
-      '#type': webform_actions
-      '#title': 'Submit button(s)'
-      '#submit__label': Submit
+      <p>Get professional education news and updates based on your interests.</p>
+    collapse:
+      '#type': container
+      '#attributes':
+        class:
+          - hideable
+      container:
+        '#type': container
+        '#attributes':
+          class:
+            - fields
+        first_name:
+          '#type': textfield
+          '#title': 'First name'
+          '#required': true
+        last_name:
+          '#type': textfield
+          '#title': 'Last name'
+          '#required': true
+        email:
+          '#type': email
+          '#title': Email
+          '#required': true
+          '#default_value': '[current-user:mail]'
+      areas_of_interest:
+        '#type': checkboxes
+        '#title': 'What topics are you interested in?'
+        '#description': '<p><span style="white-space:pre-wrap;">Select all that apply.</span></p>'
+        '#options': topics
+        '#options_display': two_columns
+        '#required': true
+        '#required_error': 'Please choose at least one area of interest.'
+      texting_opt_in:
+        '#type': checkbox
+        '#title': 'I’d like to receive texts.'
+      phone:
+        '#type': tel
+        '#title': Phone
+        '#states':
+          visible:
+            ':input[name="texting_opt_in"]':
+              checked: true
+          required:
+            ':input[name="texting_opt_in"]':
+              checked: true
+    element_container:
+      '#type': container
+      '#attributes':
+        class:
+          - footer
+      disclaimer:
+        '#type': processed_text
+        '#wrapper_attributes':
+          class:
+            - disclaimer
+        '#text': '<p><span>You can unsubscribe at any time. </span><a href="/node/21608" data-entity-type="node" data-entity-uuid="a133b0b9-4dfa-46ae-9295-0c0299221fdd" data-entity-substitution="canonical"><span>Privacy policy</span></a><span>.</span></p>'
+        '#format': standard_formatting
+      actions:
+        '#type': webform_actions
+        '#title': 'Submit button(s)'
+        '#submit__label': 'Subscribe to updates'
   consent:
     '#type': processed_text
     '#wrapper_attributes':
       class:
         - colspan
         - cu-text--small
+    '#access_create_roles': {  }
     '#text': |
       <p><span>By submitting this request, you are providing your express written consent for Cornell University, directly or by third-parties acting on its behalf, to send marketing information regarding furthering your education, including texts, e-mail and calls made using an automated dialing system to the number that you provided above. Accepting this consent is not required to obtain any good or service.</span></p>
     '#format': simple_formatting
@@ -72,13 +101,18 @@ elements: |-
     '#title': 'GA client id'
     '#attributes':
       id: ga_client_id
+  behavior:
+    '#type': webform_variant
+    '#title': behavior
+    '#variant': behavior
+    '#display_on': view
 css: ''
 javascript: ''
 settings:
-  ajax: false
+  ajax: true
   ajax_scroll_top: form
-  ajax_progress_type: ''
-  ajax_effect: ''
+  ajax_progress_type: throbber
+  ajax_effect: none
   ajax_speed: null
   page: true
   page_submit_path: ''
@@ -113,9 +147,8 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
-  form_attributes:
-    class:
-      - 'webform--with-content webform--dark'
+  form_file_limit_message: ''
+  form_attributes: {  }
   form_method: ''
   form_action: ''
   share: false
@@ -296,4 +329,15 @@ handlers:
         ga_client_id: GAClientID__c
         'Site Inquiry Form': Lead_Source__c
         'Information Request': Source__c
-variants: {  }
+variants:
+  element_reveal:
+    id: behavior
+    variant_id: element_reveal
+    element_key: behavior
+    label: 'Element reveal'
+    notes: ''
+    status: true
+    weight: 0
+    settings:
+      behavior_type: element_reveal
+      reveal_button_label: 'Subscribe to updates'
