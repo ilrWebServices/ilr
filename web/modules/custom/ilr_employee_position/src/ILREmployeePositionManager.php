@@ -16,7 +16,7 @@ class ILREmployeePositionManager {
     protected EntityTypeManager $entityTypeManager) {
   }
 
-  public function getEmployeePositions(int $pid, $limit_published = FALSE): array {
+  public function getEmployeePositions(int $pid): array {
     $position_storage = $this->entityTypeManager->getStorage('ilr_employee_position');
     $positions = [];
 
@@ -26,10 +26,6 @@ class ILREmployeePositionManager {
       ->condition('status', 1)
       ->sort('weight')
       ->sort('primary', 'DESC');
-
-    if ($limit_published) {
-      $position_query->condition('status', 1);
-    }
 
     $position_ids = $position_query->execute();
 
@@ -44,12 +40,13 @@ class ILREmployeePositionManager {
     return $positions;
   }
 
-  public function getEmployeePositionByTitle(int $pid, string $title): array {
+  public function getEmployeePositionByTitleAndDepartment(int $pid, string $title, int $department): array {
     $position_storage = $this->entityTypeManager->getStorage('ilr_employee_position');
 
     $position = $position_storage->loadByProperties([
       'persona' => $pid,
       'title' => $title,
+      'department' => $department,
     ]);
 
     return $position ?? [];
