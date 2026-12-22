@@ -55,18 +55,23 @@ class ManageEmployeeTitleRequests extends WebformHandlerBase implements Containe
     $data = $webform_submission->getData();
     $pid = (int)$data['pid'];
     $needs_new_title = FALSE;
+    $position_storage = $this->entityTypeManager->getStorage('ilr_employee_position');
 
     if (empty($pid)) {
       return;
+    }
+
+    // Load the position entity if there was one selected.
+    if (isset($data['title_update_select'])) {
+      $position = $position_storage->load($data['title_update_select']);
     }
 
     // Check the status of the request, and update their positions if approved.
     if ($status === 'Approved') {
       if ($data['type_of_request'] === 'Adding a title') {
         // Check to see if the title already exists.
-        if ($existing_title = $this->positionManager->getEmployeePositionByTitle($pid, $data['title'])) {
+        if ($existing_title = $this->positionManager->getEmployeePositionByTitleAndDepartment($pid, $data['title'], (int)$data['department'])) {
           $existing_title = reset($existing_title);
-          // Todo: Ensure it's the same department?
           $existing_title->status = TRUE;
           $existing_title->save();
         }
@@ -74,58 +79,39 @@ class ManageEmployeeTitleRequests extends WebformHandlerBase implements Containe
           $needs_new_title = TRUE;
         }
       }
-      elseif ($data['type_of_request'] === 'Updating a title') {
-        // Unpublish the existing title.
-        if ($title_to_update = $this->positionManager->getEmployeePositionByTitle($pid, $data['title_update_select'])) {
-          $title_to_update = reset($title_to_update);
-          $is_primary = FALSE;
-
-          if ($title_to_update->status->value === '1') {
-            $title_to_update->status = FALSE;
-            $title_to_update->save();
-
-            // Ensure that the new title is primary if replacing existing
-            // primary title, regardless of value for primary_title.
-            if ($title_to_update->primary->value === '1') {
-              $is_primary = TRUE;
-            }
-          }
+      elseif ($position && $data['type_of_request'] === 'Updating a title') {
+        // Unpublish the selected title.
+        if ($position->status->value === '1') {
+          $position->status = FALSE;
+          $position->save();
         }
 
         // Check to see if the requested title exists.
-        if ($existing_title = $this->positionManager->getEmployeePositionByTitle($pid, $data['title'])) {
+        if ($existing_title = $this->positionManager->getEmployeePositionByTitleAndDepartment($pid, $data['title'], (int)$data['department'])) {
           $existing_title = reset($existing_title);
-          if ($existing_title->status->value !== '1') {
-            $existing_title->status = TRUE;
-            $existing_title->save();
-          }
+          $existing_title->status = TRUE;
+          $existing_title->save();
         } else {
           // Add the title.
           $needs_new_title = TRUE;
         }
       }
-      elseif ($data['type_of_request'] === 'Removing a title'){
-        if ($title_to_remove = $this->positionManager->getEmployeePositionByTitle($pid, $data['title_update_select'])) {
-          $title_to_remove = reset($title_to_remove);
-          $title_to_remove->status = FALSE;
-          $title_to_remove->save();
-        }
+      elseif ($position && $data['type_of_request'] === 'Removing a title') {
+        $position->status = FALSE;
+        $position->save();
       }
-      elseif ($data['type_of_request'] === 'Reorder titles'){
-        if ($title_to_prioritize = $this->positionManager->getEmployeePositionByTitle($pid, $data['title_update_select'])) {
-          $title_to_prioritize = reset($title_to_prioritize);
-          $lowest_weight = $this->positionManager->getEmployeePositionLowestWeight($pid);
-          $title_to_prioritize->weight = ($lowest_weight ?? 0) - 1;
-          $title_to_prioritize->save();
-        }
+      elseif ($position && $data['type_of_request'] === 'Reorder titles') {
+        $lowest_weight = $this->positionManager->getEmployeePositionLowestWeight($pid);
+        $position->weight = ($lowest_weight ?? 0) - 1;
+        $position->save();
       }
 
       if ($needs_new_title) {
-        $new_position = $this->entityTypeManager->getStorage('ilr_employee_position')->create([
+        $new_position = $position_storage->create([
           'persona' => $pid,
           'title' => $data['title'],
           'department' => $data['department'],
-          'primary' => $is_primary,
+          'weight' => ($position) ? $position->weight : 0,
           'status' => TRUE,
         ]);
 
