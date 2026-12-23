@@ -1,7 +1,12 @@
 uuid: 345a1a49-4112-4c1d-add4-aa1cbb1cc32a
 langcode: en
 status: open
-dependencies: {  }
+dependencies:
+  module:
+    - honeypot
+third_party_settings:
+  honeypot:
+    honeypot: true
 weight: 0
 open: null
 close: null
